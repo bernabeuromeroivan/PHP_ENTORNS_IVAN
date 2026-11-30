@@ -18,7 +18,7 @@ if ($categoriaSeleccionada !== '') {
     $stmt->execute(['cat' => $categoriaSeleccionada]);
     $anuncios = $stmt->fetchAll();
 } else {
-    $anuncios = $pdo->query('SELECT * FROM anuncios')->fetchAll();
+    $anuncios = $pdo->query('SELECT * FROM anuncios ORDER BY id')->fetchAll();
 }
 ?>
 
@@ -61,15 +61,21 @@ if ($categoriaSeleccionada !== '') {
                     
                     <div class="tarjeta-pie">
                         <p class="precio"><?php echo $item['precio']; ?> €</p>
-                        <a href="index.php?eliminar=<?php echo $item['id']; ?>" 
-                           class="btn-eliminar" 
-                           onclick="return confirm('¿Seguro que quieres eliminar este anuncio?');">
-                           Eliminar
-                        </a>
-                        <a href="detalles.php?detalles=<?php echo $item['id'] ?>" 
-                            class="btn-detalles">
-                            Detalles
-                        </a>
+                        <div class="botones">
+                            <a href="index.php?eliminar=<?php echo $item['id']; ?>" 
+                            class="btn-eliminar" 
+                            onclick="return confirm('¿Seguro que quieres eliminar este anuncio?');">
+                            Eliminar
+                            </a>
+                            <a href="detalles.php?detalles=<?php echo $item['id'] ?>" 
+                                class="btn-detalles">
+                                Detalles
+                            </a>
+                            <a href="editar.php?editar=<?php echo $item['id'] ?>" 
+                                class="btn-editar">
+                                Editar
+                            </a>                      
+                        </div>
                     </div>
                 </div>
             <?php endforeach; ?>
