@@ -63,6 +63,5 @@ $videojocs = $stmt->fetchAll(PDO::FETCH_ASSOC);
             <?php endforeach; ?>
         </div>
     </div>
-
 </body>
 </html>
