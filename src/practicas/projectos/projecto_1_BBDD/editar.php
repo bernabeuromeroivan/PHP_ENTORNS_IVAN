@@ -25,11 +25,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     exit;
 }
 
-$id = $_GET['editar'] ?? null;
-if (!$id) {
-    header('Location: index.php');
-    exit;
-}
+$id = $_GET['editar'];
 
 $stmt = $pdo->prepare('SELECT * FROM anuncios WHERE id = :id');
 $stmt->execute([':id' => $id]);
