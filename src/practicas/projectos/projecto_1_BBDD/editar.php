@@ -17,7 +17,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         ':descripcion' => $descripcion,
         ':precio' => $precio,
         ':foto' => $foto,
-        ':cat' => $categoria_id !== '' ? $categoria_id : null,
+        ':cat' => $categoria_id,
         ':id' => $id
     ]);
 
