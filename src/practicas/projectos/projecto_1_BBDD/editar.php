@@ -75,7 +75,7 @@ $categorias = $pdo->query('SELECT id, nombre FROM categorias')->fetchAll(PDO::FE
                 <option value="">Sin categoría</option>
                 <?php foreach ($categorias as $cat): ?>
                     <option value="<?= $cat['id'] ?>" <?= $anuncio['categoria_id'] == $cat['id'] ? 'selected' : '' ?>>
-                        <?= htmlspecialchars($cat['nombre']) ?>
+                        <?= $cat['nombre'] ?>
                     </option>
                 <?php endforeach; ?>
             </select>
