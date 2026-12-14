@@ -609,3 +609,64 @@ body > h1 {
         padding: 24px;
     }
 }
+
+/* --- ESTILOS PARA LOGIN Y REGISTER --- */
+
+.contenedor-auth {
+    max-width: 420px;
+    margin-top: 30px;
+}
+
+.cabecera-centrada {
+    justify-content: center;
+}
+
+/* Aplicamos el mismo estilo a los inputs de email y password */
+.grupo-campo input[type="email"],
+.grupo-campo input[type="password"] {
+    padding: 10px 14px;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    font-size: 15px;
+    color: #111827;
+    background-color: #f9fafb;
+    transition: border-color 0.2s, box-shadow 0.2s, background-color 0.2s;
+}
+
+.grupo-campo input[type="email"]:focus,
+.grupo-campo input[type="password"]:focus {
+    outline: none;
+    border-color: #3b82f6;
+    background-color: #ffffff;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+}
+
+/* Botón a ancho completo */
+.btn-ancho {
+    width: 100%;
+    text-align: center;
+    padding: 12px;
+    font-size: 15px;
+    margin-top: 6px;
+}
+
+/* Pie con enlace para ir al login */
+.pie-auth {
+    margin-top: 20px;
+    padding-top: 15px;
+    border-top: 1px solid #eee;
+    text-align: center;
+}
+
+.enlace-auth {
+    color: #3b82f6;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    transition: color 0.2s;
+}
+
+.enlace-auth:hover {
+    color: #1d4ed8;
+    text-decoration: underline;
+}

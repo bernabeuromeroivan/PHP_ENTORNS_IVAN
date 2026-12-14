@@ -2,7 +2,9 @@
 require_once('config.php');
 $pdo = db();
 
-if (isset($_GET['eliminar'])) {
+$esAdmin = isset($_SESSION['usuari_rol']) && $_SESSION['usuari_rol'] === 'admin';
+
+if (isset($_GET['eliminar']) && $esAdmin) {
     $stmt = $pdo->prepare('DELETE FROM anuncios WHERE id = :id');
     $stmt->execute(['id' => $_GET['eliminar']]);
     header('Location: index.php');
@@ -46,6 +48,7 @@ if ($categoriaSeleccionada !== '') {
                 </select>
 
                 <a href="publicar.php" class="btn-anadir">Publicar anuncio</a>
+                <a href="register.php" class="btn-register">Registrar-se</a>
             </nav>
         </div>
     </header>
@@ -62,19 +65,22 @@ if ($categoriaSeleccionada !== '') {
                     <div class="tarjeta-pie">
                         <p class="precio"><?php echo $item['precio']; ?> €</p>
                         <div class="botones">
-                            <a href="index.php?eliminar=<?php echo $item['id']; ?>" 
-                            class="btn-eliminar" 
-                            onclick="return confirm('¿Seguro que quieres eliminar este anuncio?');">
-                            Eliminar
-                            </a>
                             <a href="detalles.php?detalles=<?php echo $item['id'] ?>" 
                                 class="btn-detalles">
                                 Detalles
                             </a>
-                            <a href="editar.php?editar=<?php echo $item['id'] ?>" 
-                                class="btn-editar">
-                                Editar
-                            </a>                      
+
+                            <?php if ($esAdmin): ?>
+                                <a href="index.php?eliminar=<?php echo $item['id']; ?>" 
+                                class="btn-eliminar" 
+                                onclick="return confirm('¿Seguro que quieres eliminar este anuncio?');">
+                                Eliminar
+                                </a>
+                                <a href="editar.php?editar=<?php echo $item['id'] ?>" 
+                                    class="btn-editar">
+                                    Editar
+                                </a>
+                            <?php endif; ?>
                         </div>
                     </div>
                 </div>

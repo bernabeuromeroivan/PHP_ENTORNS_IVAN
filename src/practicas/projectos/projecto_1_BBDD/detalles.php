@@ -4,11 +4,6 @@ $pdo = db();
 
 $id = $_GET['detalles'] ?? null;
 
-if (!$id) {
-    header('Location: index.php');
-    exit;
-}
-
 $stmt = $pdo->prepare('SELECT * FROM anuncios WHERE id = :id');
 $stmt->execute(['id' => $id]);
 $anuncio = $stmt->fetch();
